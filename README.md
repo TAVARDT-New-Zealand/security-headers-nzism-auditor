@@ -30,15 +30,15 @@ New Zealand Information Security Manual (NZISM / NCSC-NZ) and Privacy Act 2020 I
 ## 2. Quick Start (Zero-Dependency CLI)
 
 ```bash
-python scanner.py https://ag.tavardt.com/nz/
-python scanner.py https://ag.tavardt.com/nz/ --markdown --strict
+python scanner.py https://your-site.co.nz
+python scanner.py https://your-site.co.nz --markdown --strict
 ```
 
 ```text
 ==============================================================
   TAVARDT: HTTP Security & NZISM & IPP 5 Auditor
 ==============================================================
-  Target: https://ag.tavardt.com/nz/
+  Target: https://your-site.co.nz
   Score:  [####################] 100/100 (Grade A+)
   Status: COMPLIANT (>= 80)
 ==============================================================
@@ -58,7 +58,7 @@ jobs:
     steps:
       - uses: TAVARDT-New-Zealand/security-headers-nzism-auditor@v1
         with:
-          target: https://ag.tavardt.com/nz/
+          target: https://your-site.co.nz
           strict: "true"
           format: "markdown"
 ```
@@ -100,7 +100,7 @@ Configure the GitHub Action with `strict: "true"` to fail builds that score belo
 ## Useful Links
 
 * **Free Web Analyser:** https://tools.tavardt.com/nz/security-headers-check/
-* **Corporate Portal:** https://ag.tavardt.com/nz/
+* **Corporate Portal:** https://your-site.co.nz
 * **Technical Contact:** https://ag.tavardt.com/nz/contact/
 
 ***
