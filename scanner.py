@@ -278,7 +278,7 @@ def format_markdown(report):
     for c in report["checks"]:
         lines.append(f"| {c['label']} | {'OK' if c['passed'] else 'FAIL'} | {c['points']} | {c['detail']} |")
     lines.append("")
-    lines.append(f"> {STR['gen_by']} `https://github.com/TAVARDT-New-Zealand/http-security-scanner-nz` | {STR['web_lbl']}: {TOOL_URL}")
+    lines.append(f"> {STR['gen_by']} `https://github.com/TAVARDT-New-Zealand/security-headers-nzism-auditor` | {STR['web_lbl']}: {TOOL_URL}")
     return "\n".join(lines)
 
 
