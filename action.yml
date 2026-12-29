@@ -1,5 +1,5 @@
-name: "TAVARDT: HTTP Security & NZISM & IPP 5 Auditor"
-description: "Audits HTTP security headers against NZISM (NCSC-NZ) and Privacy Act IPP 5."
+name: "TAVARDT: New Zealand NZISM & IPP 5 HTTP Security Auditor"
+description: "Verifies New Zealand web endpoints against NZISM (NCSC-NZ) and Privacy Act IPP 5 header controls."
 author: "TAVARDT"
 branding:
   icon: "shield"
