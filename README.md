@@ -4,147 +4,109 @@
   </a>
 </p>
 
-# HTTP Security Headers Scanner
+# HTTP Security Headers & NZISM & IPP 5 Auditor
 
-[![Scope of Perimeter Verification](https://img.shields.io/badge/TAVARDT-Technical%20Audit-5b3cf5.svg)](https://tools.tavardt.com/nz/security-headers-check/)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/TAVARDT-New-Zealand/http-security-scanner-nz/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-New-Zealand/http-security-scanner-nz/actions/workflows/ci.yml)
+[![TAVARDT Web Diagnostics](https://img.shields.io/badge/TAVARDT-Web%20Diagnostics-1e00ff.svg)](https://tools.tavardt.com/nz/security-headers-check/)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Automated technical audit of HTTP security headers aligned with NZISM controls, CERT NZ recommendations, and the Privacy Act 2020.
-
-Engineered and maintained by the cyber defence practice at **TAVARDT** for New Zealand infrastructure.
+New Zealand Information Security Manual (NZISM / NCSC-NZ) and Privacy Act 2020 Information Privacy Principle 5 (IPP 5) safeguards
 
 ***
 
-## 1. Scope of Perimeter Verification
+## 1. Technical & Regulatory Scope
 
-This command-line tool audits essential browser protection directives and secure transport configurations for New Zealand systems:
-
-* **Strict-Transport-Security (HSTS):** Enforces HTTPS encryption and prevents SSL-stripping and downgrade attacks.
-* **Content-Security-Policy (CSP):** Restricts unauthorized script execution and mitigates Cross-Site Scripting (XSS).
-* **X-Frame-Options:** Prevents clickjacking by controlling framing and iframe permissions.
-* **X-Content-Type-Options:** Blocks MIME-sniffing vulnerabilities in client web browsers.
-* **Referrer-Policy:** Protects sensitive URL path parameters from leaking to external origins.
-* **Permissions-Policy:** Applies least-privilege control to browser hardware interfaces and sensors.
-
-***
-
-## 2. Defensive Baseline & Risk Mitigation Matrix
-
-<table>
-  <thead>
-    <tr>
-      <th>Security Header</th>
-      <th>Risk Vector Mitigated</th>
-      <th>Default Missing State</th>
-      <th>Defensive Baseline</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Strict-Transport-Security</strong></td>
-      <td>SSL-stripping and protocol downgrade</td>
-      <td>Initial connection via unencrypted HTTP</td>
-      <td><code>max-age=31536000; includeSubDomains; preload</code></td>
-    </tr>
-    <tr>
-      <td><strong>Content-Security-Policy</strong></td>
-      <td>Cross-Site Scripting (XSS) and data injection</td>
-      <td>Unrestricted script execution from any domain</td>
-      <td>Explicit source whitelisting for scripts and objects</td>
-    </tr>
-    <tr>
-      <td><strong>X-Frame-Options</strong></td>
-      <td>UI redressing and clickjacking</td>
-      <td>Page embeddable in third-party iframes</td>
-      <td><code>DENY</code> or <code>SAMEORIGIN</code></td>
-    </tr>
-    <tr>
-      <td><strong>X-Content-Type-Options</strong></td>
-      <td>MIME type confusion and sniffing</td>
-      <td>Browser interprets non-executable files as code</td>
-      <td><code>nosniff</code></td>
-    </tr>
-    <tr>
-      <td><strong>Referrer-Policy</strong></td>
-      <td>Sensitive URL token leakage</td>
-      <td>Full URL path transmitted across origins</td>
-      <td><code>strict-origin-when-cross-origin</code></td>
-    </tr>
-    <tr>
-      <td><strong>Permissions-Policy</strong></td>
-      <td>Unauthorized hardware sensor access</td>
-      <td>Browser grants access based on basic prompts</td>
-      <td>Restricted access to camera, microphone, and geolocation</td>
-    </tr>
-  </tbody>
-</table>
+* **Strict-Transport-Security (HSTS)** (`max-age >= 31536000s`)
+* **Content-Security-Policy (CSP)**
+* **Clickjacking Defence (X-Frame-Options / frame-ancestors)**
+* **X-Content-Type-Options (nosniff)**
+* **Referrer-Policy**
+* **Permissions-Policy**
+* **Server Banner Minimisation (Server / X-Powered-By)**
 
 ***
 
-## 3. Quick Start Guide & CLI Automation
-
-Run this tool directly via Python without installing third-party packages:
+## 2. Quick Start (Zero-Dependency CLI)
 
 ```bash
-python scanner.py example.co.nz
+python scanner.py https://ag.tavardt.com/nz/
+python scanner.py https://ag.tavardt.com/nz/ --markdown --strict
 ```
 
-The auditing engine evaluates perimeter responses deterministically:
-
-* **Native Standard Library:** Operates purely via Python standard libraries (`urllib.request`), requiring zero third-party dependencies.
-* **Deterministic Scoring:** Tests all six foundational headers case-insensitively and returns an integer score out of six.
-* **CI/CD Pipeline Compatibility:** Integrates into automated pre-deployment testing and compliance verification workflows.
-
-***
-
-## 4. Frequently Asked Questions (Technical FAQ)
-
-### 1. How does missing HSTS expose web visitors to SSL-stripping and downgrade attacks?
-Without Strict-Transport-Security, browsers initiate connections via plaintext HTTP before receiving an HTTPS redirect. Attackers positioned along the network route can intercept this initial request, strip encryption, and proxy communications in cleartext.
-
-### 2. What is the primary defensive role of Content-Security-Policy (CSP)?
-Content-Security-Policy acts as a defense-in-depth layer against Cross-Site Scripting (XSS) and data injection. It explicitly declares trusted source domains for scripts, styles, images, and framing objects, preventing unauthorized code execution.
-
-### 3. How does X-Frame-Options protect applications against clickjacking attacks?
-X-Frame-Options instructs client web browsers whether a page may be embedded within frames, iframes, or objects. Configuring this directive to DENY or SAMEORIGIN prevents malicious third-party websites from rendering transparent UI overlays to hijack user clicks.
-
-### 4. Why is Permissions-Policy critical for client device privacy and least privilege?
-Permissions-Policy restricts browser access to sensitive hardware interfaces including microphones, webcams, geolocation, and USB devices. Enforcing this header ensures third-party scripts or embedded elements cannot silently access device sensors without explicit permission.
-
-### 5. Can this HTTP security headers scanner be integrated into automated CI/CD pipelines?
-Yes, `scanner.py` runs natively using Python standard libraries without external dependencies. It computes deterministic audit scores and exit statuses, making it ideal for integration into pre-deployment verification steps in GitHub Actions and automated build pipelines.
+```text
+==============================================================
+  TAVARDT: HTTP Security & NZISM & IPP 5 Auditor
+==============================================================
+  Target: https://ag.tavardt.com/nz/
+  Score:  [####################] 100/100 (Grade A+)
+  Status: COMPLIANT (>= 80)
+==============================================================
+```
 
 ***
 
-## 5. Online Diagnostic Tools (New Zealand)
+## 3. GitHub Actions Automation (CI/CD)
 
-Audit your public infrastructure using the TAVARDT diagnostic suite:
+```yaml
+name: HTTP Security Audit
+on: [push, pull_request]
 
-* [Consent Mode v2 & Privacy Act Validator](https://tools.tavardt.com/nz/consent-mode-v2-checker/)
-* [DMARC & Anti-Spoofing Verifier](https://tools.tavardt.com/nz/dmarc-checker/)
-* [Exposed Credentials & Secret Scanner](https://tools.tavardt.com/nz/exposed-files-scanner/)
-* [Full New Zealand Tools Portal](https://tools.tavardt.com/nz/)
+jobs:
+  http-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: TAVARDT-New-Zealand/http-security-scanner-nz@v1
+        with:
+          target: https://ag.tavardt.com/nz/
+          strict: "true"
+          format: "markdown"
+```
 
 ***
 
-## 6. Technical Advisory & Perimeter Defence in New Zealand
+## 4. Automated Tests
 
-For advanced NZISM baseline compliance, offensive penetration testing, and incident response in Auckland, Wellington, or Christchurch, contact **TAVARDT**.
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+***
+
+## 5. Frequently Asked Questions (Legal & Technical FAQ)
+
+### 1. How do HTTP security headers support NZ Privacy Act 2020 IPP 5?
+
+IPP 5 requires agencies to protect personal information with reasonable security safeguards against loss, unauthorised access, and misuse. Transport and browser headers form the perimeter layer of that protection.
+
+### 2. How does the scanner align with NZISM (NCSC-NZ)?
+
+It validates 1-year HSTS (`31536000`s), CSP, clickjacking controls, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and server banner minimisation.
+
+### 3. Does `CSP frame-ancestors` satisfy the clickjacking control?
+
+Yes. Both `X-Frame-Options` and `CSP frame-ancestors` are accepted.
+
+### 4. Why are detailed `Server` or `X-Powered-By` headers penalised?
+
+Exposing exact software versions helps automated scanners target known vulnerabilities on public endpoints.
+
+### 5. How can New Zealand teams integrate this into CI/CD?
+
+Configure the GitHub Action with `strict: "true"` to fail builds that score below 80/100.
 
 ***
 
 ## Useful Links
 
+* **Free Web Analyser:** https://tools.tavardt.com/nz/security-headers-check/
 * **Corporate Portal:** https://ag.tavardt.com/nz/
-* **Diagnostic Suite:** https://tools.tavardt.com/nz/
 * **Technical Contact:** https://ag.tavardt.com/nz/contact/
 
 ***
 
-### License
-Released under the MIT License.
+## Licence
 
-***
+Distributed under the MIT Licence. See [LICENSE](LICENSE).
 
-© 2026 TAVARDT. All rights reserved.
+© 2026 TAVARDT.
