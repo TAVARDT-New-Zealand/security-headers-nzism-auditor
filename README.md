@@ -109,4 +109,4 @@ Configure the GitHub Action with `strict: "true"` to fail builds that score belo
 
 Distributed under the MIT Licence. See [LICENSE](LICENSE).
 
-© 2027 TAVARDT.
+© 2027 TAVARDT. All rights reserved.
